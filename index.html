@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Love System ❤️</title>
+<style>
+/* Chỉnh màu và giao diện tại đây */
+:root{--pink:#ff8fb7;--glass:rgba(25,13,25,.76);--text:#fff7fb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;color:var(--text);font-family:system-ui;background:#180e18 url("couple.jpg") center 38%/cover fixed no-repeat}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#16091635,#160916c9)}
+main{position:relative;width:min(100%,560px);padding:27px 21px;border:1px solid #ffc1d955;border-radius:26px;background:var(--glass);backdrop-filter:blur(9px);box-shadow:0 20px 65px #0006;text-align:center}
+.pill{display:inline-block;padding:8px 14px;border-radius:99px;background:#ff8fb726;color:#ffd8e8;font-weight:800;font-size:12px}
+h1{margin:17px 0 7px;color:#ffc1d9;font-size:clamp(28px,7vw,42px);line-height:1.12}.sub{color:#f4cbdc}.heart{font-size:30px;animation:pulse 1.5s infinite}@keyframes pulse{50%{transform:scale(1.15)}}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}.unit{border:1px solid #ffc1d926;border-radius:15px;background:#ffffff12;padding:13px 3px}.num{color:#ffc1d9;font-size:clamp(23px,6vw,34px);font-weight:850;font-variant-numeric:tabular-nums}.lbl{font-size:11px;color:#f4cbdc}
+.message{text-align:left;line-height:1.75;padding:18px;border-radius:18px;background:#ffffff12}.message strong{color:#ffc1d9}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}button{border:0;border-radius:999px;padding:12px 17px;font-weight:750;cursor:pointer}.primary{background:var(--pink);color:#391529}.secondary{background:#ffffff20;color:white;border:1px solid #ffffff30}
+.secret{display:none;margin-top:14px;padding:16px;background:#ff8fb71b;border:1px dashed #ffb6d2;border-radius:16px;line-height:1.7}.secret.show{display:block;animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+footer{color:#e6b9cd;font-size:12px;margin-top:20px}
+</style></head><body><main>
+<div class="pill">🔔 LOVE SYSTEM • UPDATE HOÀN TẤT</div>
+<!-- Sửa tiêu đề/cột mốc tại đây -->
+<h1>1 năm 8 tháng<br>của tụi mìnhmm 💗</h1>
+<p class="sub">Từ ngày 10/04/2025 đến hôm nay — vẫn là hai đứa mình.</p><div class="heart">💞</div>
+<!-- Bộ đếm tự tính từ ngày bắt đầu -->
+<div class="timer"><div class="unit"><div class="num" id="days">—</div><div class="lbl">NGÀY</div></div><div class="unit"><div class="num" id="hours">—</div><div class="lbl">GIỜ</div></div><div class="unit"><div class="num" id="minutes">—</div><div class="lbl">PHÚT</div></div><div class="unit"><div class="num" id="seconds">—</div><div class="lbl">GIÂY</div></div></div>
+<!-- Sửa lời nhắn tại đây -->
+<section class="message"><strong>📢 Thông báo từ hệ thống:</strong><br>
+Phiên bản tình iu đã được nâng cấp lên <strong>1 năm 8 tháng</strong>!<br><br>
+Các chức năng yêu thương, nhớ nhung và quan tâm iem vẫn đang hoạt động ổn định. Riêng chức năng hết thương iem hiện không tìm thấy trong hệ thống =))))<br><br>
+Cảm ơn iemmm vì đã cùng anh đi qua thêm một cột mốc nữa. Mong rằng tháng sau, rồi nhiều tháng sau nữa, hệ thống vẫn được cập nhật cùng đúng một người là iem. ❤️</section>
+<div class="buttons"><button class="primary" id="secretBtn">💌 Bấm vào đây nhận lời nhắn bí mật</button><button class="secondary" id="musicBtn">🎵 Bật nhạc “50 năm về sau”</button></div>
+<div class="secret" id="secret"><strong>Gửi iemmm 💗</strong><br>Nếu được chọn lại từ đầu, anh vẫn muốn bước vào cuộc sống của iem. Cảm ơn vì đã là một phần đáng yêu trong cuộc sống của anh. Mong rằng 50 năm về sau, người bên cạnh anh vẫn là iem. Thương iemmm! 🥺</div>
+<p id="musicNote" style="font-size:12px;color:#e6b9cd;margin-top:10px">Thêm file nhạc MP3 có quyền sử dụng, đặt tên <b>music.mp3</b> cạnh index.html để bật bài hát.</p>
+<audio id="song" src="music.mp3" loop></audio><footer>Made with love • Hẹn gặp ở bản update tiếp theo 🫶</footer>
+</main><script>
+// Sửa ngày bắt đầu quan hệ tại đây (giờ Việt Nam)
+const start=new Date("2025-04-10T00:00:00+07:00").getTime();
+function update(){let diff=Math.max(0,Date.now()-start);let d=Math.floor(diff/86400000);diff%=86400000;let h=Math.floor(diff/3600000);diff%=3600000;let m=Math.floor(diff/60000);diff%=60000;let s=Math.floor(diff/1000);days.textContent=d;hours.textContent=String(h).padStart(2,"0");minutes.textContent=String(m).padStart(2,"0");seconds.textContent=String(s).padStart(2,"0")}
+update();setInterval(update,1000);
+secretBtn.onclick=()=>{secret.classList.toggle("show");secretBtn.textContent=secret.classList.contains("show")?"💗 Đóng lời nhắn":"💌 Bấm vào đây nhận lời nhắn bí mật"};
+// Đặt file nhạc của bạn tên music.mp3 cạnh index.html. Không kèm bản thu thương mại.
+musicBtn.onclick=async()=>{if(song.paused){try{await song.play();musicBtn.textContent="🔇 Tắt nhạc";musicNote.textContent="Đang phát nhạc 🎶"}catch{musicNote.textContent="Chưa có music.mp3 — hãy thêm file nhạc vào thư mục website."}}else{song.pause();musicBtn.textContent="🎵 Bật nhạc “50 năm về sau”";musicNote.textContent="Nhạc đã tạm dừng."}};
+</script></body></html>
